@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\ExportController;
+use App\Http\Controllers\Api\V1\MizitoConnectionController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\ProjectNoteController;
@@ -50,6 +51,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/velocity', [DashboardController::class, 'velocity']);
         Route::get('/metrics', [DashboardController::class, 'summary']);
         Route::get('/weekly-velocity', [DashboardController::class, 'velocity']);
+    });
+
+    Route::prefix('integrations/mizito')->controller(MizitoConnectionController::class)->group(function () {
+        Route::get('/', 'show');
+        Route::post('/test', 'test')->middleware('throttle:10,1');
+        Route::post('/sync', 'sync')->middleware('throttle:6,1');
+        Route::delete('/', 'destroy');
     });
 
     // Tasks API
