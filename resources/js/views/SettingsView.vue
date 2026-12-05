@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import api from '@/services/api';
-import { Download, User, Sliders, Shield } from 'lucide-vue-next';
+import { Download, User, Sliders, Shield, Link2 } from 'lucide-vue-next';
 import AppLayout from '@/components/layout/AppLayout.vue';
 import ProfileSettingsTab from '@/components/settings/ProfileSettingsTab.vue';
 import PreferencesSettingsTab from '@/components/settings/PreferencesSettingsTab.vue';
 import SecuritySettingsTab from '@/components/settings/SecuritySettingsTab.vue';
+import MizitoSettingsTab from '@/components/settings/MizitoSettingsTab.vue';
 
-type Tab = 'profile' | 'preferences' | 'security' | 'data';
+type Tab = 'profile' | 'preferences' | 'security' | 'data' | 'mizito';
 const activeTab = ref<Tab>('profile');
 
 const tabs = [
@@ -15,6 +16,7 @@ const tabs = [
     { id: 'preferences', name: 'ظاهر و ترجیحات', icon: Sliders },
     { id: 'data', name: 'داده‌ها', icon: Download },
     { id: 'security', name: 'امنیت و کلمه عبور', icon: Shield },
+    { id: 'mizito', name: 'اتصال میزیتو', icon: Link2 },
 ];
 const downloadStatus = ref('');
 const downloading = ref(false);
@@ -76,6 +78,7 @@ async function enableNotifications() {
                     <ProfileSettingsTab v-if="activeTab === 'profile'" />
                     <PreferencesSettingsTab v-else-if="activeTab === 'preferences'" />
                     <SecuritySettingsTab v-else-if="activeTab === 'security'" />
+                    <MizitoSettingsTab v-else-if="activeTab === 'mizito'" />
                     <section v-else class="space-y-3">
                         <h3 class="font-semibold">خروجی داده‌ها و اعلان‌ها</h3>
                         <div class="flex flex-wrap gap-2">
